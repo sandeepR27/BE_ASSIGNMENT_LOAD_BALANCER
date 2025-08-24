@@ -1,0 +1,214 @@
+{
+	"info": {
+		"_postman_id": "dispatch-load-balancer-collection",
+		"name": "Dispatch Load Balancer API",
+		"description": "Complete Postman collection for testing the Dispatch Load Balancer Spring Boot application",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Submit Delivery Orders",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"orders\": [\n    {\n      \"orderId\": \"ORD001\",\n      \"latitude\": 28.6139,\n      \"longitude\": 77.2090,\n      \"address\": \"Connaught Place, Delhi, India\",\n      \"packageWeight\": 15,\n      \"priority\": \"HIGH\"\n    },\n    {\n      \"orderId\": \"ORD002\",\n      \"latitude\": 28.6139,\n      \"longitude\": 77.2090,\n      \"address\": \"Connaught Place, Delhi, India\",\n      \"packageWeight\": 10,\n      \"priority\": \"MEDIUM\"\n    },\n    {\n      \"orderId\": \"ORD003\",\n      \"latitude\": 28.7041,\n      \"longitude\": 77.1025,\n      \"address\": \"Karol Bagh, Delhi, India\",\n      \"packageWeight\": 20,\n      \"priority\": \"LOW\"\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/dispatch/orders",
+					"host": ["{{base_url}}"],
+					"path": ["api", "dispatch", "orders"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Submit Fleet Details",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"vehicles\": [\n    {\n      \"vehicleId\": \"VEH001\",\n      \"capacity\": 100,\n      \"currentLatitude\": 28.7041,\n      \"currentLongitude\": 77.1025,\n      \"currentAddress\": \"Karol Bagh, Delhi, India\"\n    },\n    {\n      \"vehicleId\": \"VEH002\",\n      \"capacity\": 80,\n      \"currentLatitude\": 28.5355,\n      \"currentLongitude\": 77.3910,\n      \"currentAddress\": \"Sector 18, Noida, Uttar Pradesh, India\"\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/dispatch/vehicles",
+					"host": ["{{base_url}}"],
+					"path": ["api", "dispatch", "vehicles"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Optimized Dispatch Plan",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/dispatch/plan",
+					"host": ["{{base_url}}"],
+					"path": ["api", "dispatch", "plan"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Orders",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/dispatch/orders",
+					"host": ["{{base_url}}"],
+					"path": ["api", "dispatch", "orders"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Vehicles",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/dispatch/vehicles",
+					"host": ["{{base_url}}"],
+					"path": ["api", "dispatch", "vehicles"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Unassigned Orders",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/dispatch/orders/unassigned",
+					"host": ["{{base_url}}"],
+					"path": ["api", "dispatch", "orders", "unassigned"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Orders by Priority",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/dispatch/orders/priority/HIGH",
+					"host": ["{{base_url}}"],
+					"path": ["api", "dispatch", "orders", "priority", "HIGH"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Orders by Vehicle",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/dispatch/vehicles/VEH001/orders",
+					"host": ["{{base_url}}"],
+					"path": ["api", "dispatch", "vehicles", "VEH001", "orders"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Regenerate Dispatch Plan",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/dispatch/plan/regenerate",
+					"host": ["{{base_url}}"],
+					"path": ["api", "dispatch", "plan", "regenerate"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Reset All Assignments",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/dispatch/reset",
+					"host": ["{{base_url}}"],
+					"path": ["api", "dispatch", "reset"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Sample Data - Large Dataset",
+			"item": [
+				{
+					"name": "Submit Sample Orders (30 orders)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orders\": [\n    {\n      \"orderId\": \"ORD001\",\n      \"latitude\": 28.6139,\n      \"longitude\": 77.2090,\n      \"address\": \"Connaught Place, Delhi, India\",\n      \"packageWeight\": 15,\n      \"priority\": \"HIGH\"\n    },\n    {\n      \"orderId\": \"ORD002\",\n      \"latitude\": 28.6139,\n      \"longitude\": 77.2090,\n      \"address\": \"Connaught Place, Delhi, India\",\n      \"packageWeight\": 10,\n      \"priority\": \"MEDIUM\"\n    },\n    {\n      \"orderId\": \"ORD003\",\n      \"latitude\": 28.7041,\n      \"longitude\": 77.1025,\n      \"address\": \"Karol Bagh, Delhi, India\",\n      \"packageWeight\": 20,\n      \"priority\": \"LOW\"\n    },\n    {\n      \"orderId\": \"ORD004\",\n      \"latitude\": 28.5355,\n      \"longitude\": 77.3910,\n      \"address\": \"Sector 18, Noida, Uttar Pradesh, India\",\n      \"packageWeight\": 25,\n      \"priority\": \"HIGH\"\n    },\n    {\n      \"orderId\": \"ORD005\",\n      \"latitude\": 28.4595,\n      \"longitude\": 77.0266,\n      \"address\": \"Cyber Hub, Gurgaon, Haryana, India\",\n      \"packageWeight\": 30,\n      \"priority\": \"MEDIUM\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/dispatch/orders",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dispatch", "orders"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Sample Vehicles (5 vehicles)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"vehicles\": [\n    {\n      \"vehicleId\": \"VEH001\",\n      \"capacity\": 100,\n      \"currentLatitude\": 28.7041,\n      \"currentLongitude\": 77.1025,\n      \"currentAddress\": \"Karol Bagh, Delhi, India\"\n    },\n    {\n      \"vehicleId\": \"VEH002\",\n      \"capacity\": 80,\n      \"currentLatitude\": 28.5355,\n      \"currentLongitude\": 77.3910,\n      \"currentAddress\": \"Sector 18, Noida, Uttar Pradesh, India\"\n    },\n    {\n      \"vehicleId\": \"VEH003\",\n      \"capacity\": 120,\n      \"currentLatitude\": 28.4595,\n      \"currentLongitude\": 77.0266,\n      \"currentAddress\": \"Cyber Hub, Gurgaon, Haryana, India\"\n    },\n    {\n      \"vehicleId\": \"VEH004\",\n      \"capacity\": 90,\n      \"currentLatitude\": 28.6139,\n      \"currentLongitude\": 77.2090,\n      \"currentAddress\": \"Connaught Place, Delhi, India\"\n    },\n    {\n      \"vehicleId\": \"VEH005\",\n      \"capacity\": 110,\n      \"currentLatitude\": 28.7041,\n      \"currentLongitude\": 77.1025,\n      \"currentAddress\": \"Karol Bagh, Delhi, India\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/dispatch/vehicles",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dispatch", "vehicles"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
